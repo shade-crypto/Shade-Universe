@@ -396,6 +396,9 @@ function showToast(text) {
 }
 
 function startRandomComets() {
+  const isSmallScreen = matchMedia("(max-width: 680px)").matches;
+  const interval = isSmallScreen ? 2600 : 1500;
+
   const spawn = () => {
     if (document.hidden) return;
     const comet = document.createElement("span");
@@ -418,9 +421,9 @@ function startRandomComets() {
     setTimeout(() => comet.remove(), duration * 1000 + 120);
   };
 
-  setInterval(spawn, 1500);
+  setInterval(spawn, interval);
   setTimeout(spawn, 600);
-  setTimeout(spawn, 1700);
+  if (!isSmallScreen) setTimeout(spawn, 1700);
 }
 
 const sections = [...document.querySelectorAll("main section[id]")];

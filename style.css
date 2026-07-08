@@ -1457,6 +1457,76 @@ pre {
   }
 }
 
+@media (max-width: 900px) {
+  .container {
+    width: min(100% - 28px, 760px);
+  }
+
+  .header-inner {
+    min-height: 70px;
+  }
+
+  .nav {
+    gap: 12px;
+  }
+
+  .nav a {
+    border: 1px solid rgba(156, 111, 255, 0.22);
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: rgba(10, 13, 39, 0.46);
+  }
+
+  .nav a::after {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 82px 0 64px;
+  }
+
+  .hero-grid,
+  .demo-grid {
+    gap: 34px;
+  }
+
+  .hero h1,
+  .demo-hero h1 {
+    font-size: clamp(50px, 12vw, 86px);
+  }
+
+  .code-window {
+    max-width: 680px;
+  }
+
+  .section-heading h2,
+  .project-hero h2,
+  .price-card h2,
+  .contact-card h2 {
+    font-size: clamp(32px, 8vw, 54px);
+  }
+
+  .service,
+  .process {
+    min-height: 190px;
+  }
+
+  .galaxy-core {
+    left: 58%;
+    top: 7%;
+    width: 210px;
+    height: 210px;
+    opacity: 0.68;
+  }
+
+  .ring-one,
+  .ring-two,
+  .asteroid-belt {
+    opacity: 0.55;
+  }
+}
+
 @media (max-width: 680px) {
   .container {
     width: min(100% - 24px, 540px);
@@ -1477,6 +1547,11 @@ pre {
 
   .hero h1 {
     font-size: clamp(48px, 15vw, 72px);
+  }
+
+  .hero-description,
+  .demo-hero p {
+    font-size: 17px;
   }
 
   .hero-buttons,
@@ -1529,6 +1604,38 @@ pre {
     grid-template-columns: 52px 1fr;
   }
 
+  .stats-grid {
+    gap: 12px;
+  }
+
+  .stat,
+  .service,
+  .process,
+  .project-card,
+  .about-card p {
+    padding: 18px;
+  }
+
+  .project-hero,
+  .price-card,
+  .contact-card {
+    padding: 22px;
+  }
+
+  .project-preview,
+  .modal-preview {
+    min-height: 130px;
+  }
+
+  .modal {
+    padding: 12px;
+  }
+
+  .modal-card {
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+  }
+
   .footer-inner {
     grid-template-columns: 1fr;
     justify-items: start;
@@ -1542,6 +1649,120 @@ pre {
   .cursor-glow,
   .mouse-trail {
     display: none;
+  }
+
+  .nebula-three,
+  .cosmic-ring,
+  .asteroid-belt {
+    display: none;
+  }
+
+  .planet-left {
+    width: 120px;
+    height: 120px;
+    left: -58px;
+    top: 24%;
+  }
+
+  .planet-right {
+    width: 70px;
+    height: 70px;
+    right: 4%;
+    top: 10%;
+  }
+
+  .galaxy-core {
+    left: 50%;
+    top: 8%;
+    width: 150px;
+    height: 150px;
+    opacity: 0.5;
+  }
+
+  .comet {
+    width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: min(100% - 18px, 430px);
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .menu-toggle,
+  .sound-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .section {
+    padding: 62px 0;
+  }
+
+  .hero {
+    padding-top: 44px;
+  }
+
+  .hero h1,
+  .demo-hero h1 {
+    font-size: clamp(42px, 16vw, 58px);
+  }
+
+  .hero-buttons {
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .btn {
+    min-height: 50px;
+    padding: 0 18px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+  }
+
+  .section-heading.center {
+    margin-bottom: 34px;
+  }
+
+  .skill {
+    min-height: 128px;
+  }
+
+  .skill strong {
+    font-size: 26px;
+  }
+
+  .service h3,
+  .process h3 {
+    font-size: 19px;
+  }
+
+  .footer-inner {
+    font-size: 12px;
+  }
+
+  #toTop {
+    right: 14px;
+    bottom: 14px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .tilt-card:hover {
+    box-shadow: var(--shadow);
+  }
+
+  .magnetic,
+  .tilt-card {
+    transform: none !important;
   }
 }
 

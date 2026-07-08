@@ -171,7 +171,7 @@
       document.body.appendChild(comet);
       setTimeout(() => comet.remove(), 2800);
     }
-    setInterval(spawnComet, 1700);
+    setInterval(spawnComet, matchMedia("(max-width: 680px)").matches ? 2800 : 1700);
     setTimeout(spawnComet, 500);
   </script>
 </body>
