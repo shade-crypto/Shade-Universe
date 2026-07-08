@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Портфоліо | Веброзробник</title>
+
+    <meta name="description"
+        content="Сучасна розробка сайтів. Створюю швидкі, красиві та адаптивні вебсайти.">
+
+    <meta name="keywords"
+        content="веброзробник, сайт, HTML, CSS, JavaScript, портфоліо">
+
+    <meta name="author" content="Ваше ім'я">
+
+    <meta property="og:title" content="Портфоліо">
+    <meta property="og:description"
+        content="Створюю сучасні вебсайти.">
+
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Progress -->
+
+    <div id="progressBar"></div>
+
+    <!-- Cursor Glow -->
+
+    <div class="cursor-glow"></div>
+
+    <!-- Loader -->
+
+    <div id="loader">
+
+        <div class="loader-content">
+
+            <h1>PORTFOLIO</h1>
+
+            <div class="loader-bar">
+
+                <div class="loader-progress"></div>
+
+            </div>
+
+            <span id="loaderPercent">0%</span>
+
+        </div>
+
+    </div>
+
+    <!-- Space -->
+
+    <canvas id="space"></canvas>
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="container">
+
+            <div class="logo">
+
+                Portfolio
+
+            </div>
+
+            <nav>
+
+                <a href="#home">Головна</a>
+
+                <a href="#about">Про мене</a>
+
+                <a href="#skills">Навички</a>
+
+                <a href="#services">Послуги</a>
+
+                <a href="#projects">Проєкти</a>
+
+                <a href="#contacts">Контакти</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- Hero -->
+
+    <section id="home" class="hero">
+
+      <div class="hero-blur blur1"></div>
+<div class="hero-blur blur2"></div>
+<div class="hero-blur blur3"></div>
+
+<div class="grid-bg"></div>
+
+<div class="stars-layer"></div>
+
+<div class="noise"></div>
+
+        <div class="hero-content">
+
+            <p class="subtitle">
+                Веброзробник
+            </p>
+
+            <h1>
+
+                Створюю сучасні сайти
+
+            </h1>
+
+            <p class="description">
+
+                Я створюю швидкі, красиві та сучасні вебсайти
+                для будь-яких задач.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#contacts" class="btn">
+
+                    Замовити сайт
+
+                </a>
+
+                <a href="#projects" class="btn secondary">
+
+                    Мої роботи
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <h2>Про мене</h2>
+
+            <p>
+
+                Я займаюсь створенням сучасних сайтів.
+
+            </p>
+
+            <p>
+
+                Люблю чистий дизайн.
+
+            </p>
+
+            <p>
+
+                Пишу якісний код.
+
+            </p>
+
+            <p>
+
+                Роблю адаптивні сайти.
+
+            </p>
+
+            <p>
+
+                Створюю красиві анімації.
+
+            </p>
+
+            <p>
+
+                Постійно вивчаю нові технології.
+
+            </p>
+
+            <p>
+
+                Працюю швидко.
+
+            </p>
+
+            <p>
+
+                Завжди доводжу проєкт до ідеалу.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Skills -->
+
+    <section id="skills">
+
+        <div class="container">
+
+            <h2>Навички</h2>
+
+            <div class="skills-grid">
+
+                <div class="skill">
+                    HTML
+                    <span data-target="95">0%</span>
+                </div>
+
+                <div class="skill">
+                    CSS
+                    <span data-target="92">0%</span>
+                </div>
+
+                <div class="skill">
+                    JavaScript
+                    <span data-target="87">0%</span>
+                </div>
+
+                <div class="skill">
+                    UI / UX
+                    <span data-target="90">0%</span>
+                </div>
+
+                <div class="skill">
+                    Швидкість
+                    <span data-target="98">0%</span>
+                </div>
+
+                <div class="skill">
+                    Адаптивність
+                    <span data-target="100">0%</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Statistics -->
+
+    <section class="stats">
+
+        <div class="container">
+
+            <div class="stat">
+
+                <h3 data-target="15">0</h3>
+
+                <p>Готових проєктів</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h3 data-target="1000">0</h3>
+
+                <p>Рядків коду</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h3 data-target="100">0</h3>
+
+                <p>Годин практики</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h3 data-target="100">0</h3>
+
+                <p>Уваги до деталей</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Services -->
+
+    <section id="services">
+
+        <div class="container">
+
+            <h2>Послуги</h2>
+
+            <div class="cards">
+
+    <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Лендінг</h3>
+        <p>Односторінковий сайт для презентації бізнесу, товару або послуги.</p>
+        <a href="#">Детальніше →</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🏢</div>
+        <h3>Корпоративний сайт</h3>
+        <p>Багатосторінковий сайт компанії з сучасним дизайном.</p>
+        <a href="#">Детальніше →</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">💼</div>
+        <h3>Портфоліо</h3>
+        <p>Стильне портфоліо для фрилансерів та спеціалістів.</p>
+        <a href="#">Детальніше →</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🛒</div>
+        <h3>Інтернет-магазин</h3>
+        <p>Швидкий та сучасний магазин із каталогом товарів.</p>
+        <a href="#">Детальніше →</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🎨</div>
+        <h3>Редизайн</h3>
+        <p>Оновлення старих сайтів до сучасного вигляду.</p>
+        <a href="#">Детальніше →</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Оптимізація</h3>
+        <p>Прискорення роботи сайту та покращення SEO.</p>
+        <a href="#">Детальніше →</a>
+    </div>
+
+</div>
+
+                <div class="card">Лендінг</div>
+
+                <div class="card">Корпоративний сайт</div>
+
+                <div class="card">Портфоліо</div>
+
+                <div class="card">Інтернет-магазин</div>
+
+                <div class="card">Редизайн</div>
+
+                <div class="card">Оптимізація</div>
+
+                <div class="card">Підтримка</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects -->
+
+    <section id="projects">
+
+        <div class="container">
+
+            <h2>Проєкти</h2>
+
+            <button id="openProjects" class="btn">
+
+                Мої проєкти
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Work -->
+
+    <section>
+
+        <div class="container">
+
+            <h2>Як проходить робота</h2>
+
+            <div class="cards">
+
+                <div class="card">Обговорення</div>
+
+                <div class="card">Дизайн</div>
+
+                <div class="card">Розробка</div>
+
+                <div class="card">Запуск</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Price -->
+
+    <section>
+
+        <div class="container">
+
+            <h2>Вартість</h2>
+
+            <p>
+
+                Вартість сайту залежить від складності проєкту.
+
+            </p>
+
+            <p>
+
+                Ціну ми обговорюємо індивідуально після оцінки ваших побажань.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Contacts -->
+
+    <section id="contacts">
+
+        <div class="container">
+
+            <h2>Контакти</h2>
+
+            <a class="btn"
+                href="https://t.me/USERNAME"
+                target="_blank">
+
+                Telegram
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+
+            © 2026 Portfolio.
+            Всі права захищені.
+
+        </p>
+
+    </footer>
+
+    <!-- Button Up -->
+
+    <button id="toTop">
+
+        ↑
+
+    </button>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

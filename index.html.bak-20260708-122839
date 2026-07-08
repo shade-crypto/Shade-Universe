@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Преміум портфоліо веброзробника: сучасні сайти, лендінги, портфоліо, інтернет-магазини, редизайн та оптимізація.">
+  <meta name="keywords" content="веброзробник, сайт, портфоліо, HTML, CSS, JavaScript, лендінг, вебсайт">
+  <meta name="author" content="Shade">
+  <meta property="og:title" content="Shade - сучасні сайти">
+  <meta property="og:description" content="Я створюю швидкі, красиві та сучасні вебсайти для будь-яких задач.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/og-preview.jpg">
+  <meta name="theme-color" content="#070817">
+  <title>Shade - сучасні сайти</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loader" aria-label="Завантаження сайту">
+    <canvas id="loaderSpace"></canvas>
+    <div class="loader-orbit"></div>
+    <div class="loader-card">
+      <a class="logo" href="#home" aria-label="Shade">
+        <span>&lt;/&gt;</span>
+        <b>Shade</b>
+      </a>
+      <h1>Запускаємо галактику</h1>
+      <div class="loader-bar">
+        <i id="loaderProgress"></i>
+      </div>
+      <p><span id="loaderPercent">0</span>%</p>
+    </div>
+  </div>
+
+  <canvas id="space"></canvas>
+  <div id="progressBar"></div>
+  <div class="cursor-glow"></div>
+  <div class="mouse-trail" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo magnetic" href="#home" aria-label="Shade">
+        <span>&lt;/&gt;</span>
+        <b>Shade</b>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Відкрити меню">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav">
+        <a href="#home">Головна</a>
+        <a href="#about">Про мене</a>
+        <a href="#skills">Навички</a>
+        <a href="#services">Послуги</a>
+        <a href="#projects">Проєкти</a>
+        <a href="#process">Як працюю</a>
+        <a href="#price">Ціна</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="sound-toggle magnetic" type="button" aria-label="Увімкнути звук">♪</button>
+        <a class="small-cta magnetic" href="#contacts">Замовити сайт</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero section">
+      <div class="nebula nebula-one"></div>
+      <div class="nebula nebula-two"></div>
+      <div class="planet planet-left"></div>
+      <div class="planet planet-right"></div>
+      <span class="comet comet-one"></span>
+      <span class="comet comet-two"></span>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Frontend developer</p>
+          <h1><span id="typingText">Створюю сучасні сайти</span></h1>
+          <p class="hero-description">Я створюю швидкі, красиві та сучасні вебсайти для будь-яких задач.</p>
+          <div class="hero-buttons">
+            <a class="btn primary magnetic" href="#contacts">Замовити сайт</a>
+            <a class="btn secondary magnetic" href="#projects">Мої роботи</a>
+          </div>
+        </div>
+
+        <article class="code-window reveal tilt-card">
+          <div class="window-top">
+            <span></span><span></span><span></span>
+            <b>future-website.js</b>
+          </div>
+          <pre><code>function createWebsite() {
+  const design = "premium";
+  const speed = "fast";
+  const animation = "smooth";
+  const result = "modern website";
+
+  return launch(result);
+}</code></pre>
+          <div class="stack">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JS</span>
+            <span>UI</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="container section-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Про мене</p>
+          <h2>Дизайн, код і деталі в одному космічному ритмі</h2>
+        </div>
+        <div class="about-card glass reveal tilt-card">
+          <p>Я займаюсь створенням сучасних сайтів.</p>
+          <p>Люблю чистий дизайн.</p>
+          <p>Пишу якісний код.</p>
+          <p>Роблю адаптивні сайти.</p>
+          <p>Створюю красиві анімації.</p>
+          <p>Постійно вивчаю нові технології.</p>
+          <p>Працюю швидко.</p>
+          <p>Завжди доводжу проєкт до ідеалу.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <p class="eyebrow">Навички</p>
+          <h2>Технології, з яких народжується швидкий сайт</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill glass reveal tilt-card" data-count="95"><span>HTML</span><b><i></i></b><strong>0%</strong></article>
+          <article class="skill glass reveal tilt-card" data-count="92"><span>CSS</span><b><i></i></b><strong>0%</strong></article>
+          <article class="skill glass reveal tilt-card" data-count="87"><span>JavaScript</span><b><i></i></b><strong>0%</strong></article>
+          <article class="skill glass reveal tilt-card" data-count="90"><span>UI/UX</span><b><i></i></b><strong>0%</strong></article>
+          <article class="skill glass reveal tilt-card" data-count="98"><span>Швидкість сайтів</span><b><i></i></b><strong>0%</strong></article>
+          <article class="skill glass reveal tilt-card" data-count="100"><span>Адаптивність</span><b><i></i></b><strong>0%</strong></article>
+          <article class="skill glass reveal tilt-card" data-count="95"><span>Оптимізація</span><b><i></i></b><strong>0%</strong></article>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat glass reveal tilt-card"><span>✦</span><strong data-target="15" data-suffix="+">0</strong><p>готових проєктів</p></article>
+          <article class="stat glass reveal tilt-card"><span>&lt;/&gt;</span><strong data-target="1000" data-suffix="+">0</strong><p>рядків коду</p></article>
+          <article class="stat glass reveal tilt-card"><span>◷</span><strong data-target="100" data-suffix="+">0</strong><p>годин практики</p></article>
+          <article class="stat glass reveal tilt-card"><span>◇</span><strong data-target="100" data-suffix="%">0</strong><p>уваги до деталей</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <p class="eyebrow">Послуги</p>
+          <h2>Рішення під різні задачі</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service glass reveal tilt-card"><span>↗</span><h3>Лендінг</h3><p>Сильна сторінка для презентації продукту, послуги або експерта.</p></article>
+          <article class="service glass reveal tilt-card"><span>▥</span><h3>Корпоративний сайт</h3><p>Структурний сайт компанії з чистою подачею та зрозумілою навігацією.</p></article>
+          <article class="service glass reveal tilt-card"><span>♙</span><h3>Портфоліо</h3><p>Візуальна вітрина робіт, яка допомагає отримувати нові заявки.</p></article>
+          <article class="service glass reveal tilt-card"><span>🛒</span><h3>Інтернет-магазин</h3><p>Каталог, картки товарів, кошик і зручна логіка покупки.</p></article>
+          <article class="service glass reveal tilt-card"><span>◌</span><h3>Редизайн</h3><p>Оновлення старого сайту до сучасного преміум-рівня.</p></article>
+          <article class="service glass reveal tilt-card"><span>⚡</span><h3>Оптимізація</h3><p>Прискорення сайту, покращення SEO та зручності користування.</p></article>
+          <article class="service glass reveal tilt-card"><span>☊</span><h3>Підтримка</h3><p>Оновлення, правки, супровід і розвиток після запуску.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="project-hero glass reveal">
+          <div>
+            <p class="eyebrow">Проєкти</p>
+            <h2>15 концептів, які можна адаптувати під реальний бізнес</h2>
+            <p>Натисни кнопку, щоб відкрити галактичну добірку робіт. Кожен проєкт має прев'ю, опис і окрему кнопку.</p>
+          </div>
+          <button class="btn primary magnetic" id="openProjects" type="button">Мої проєкти</button>
+        </div>
+
+        <div class="projects-list" id="projectsList" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <p class="eyebrow">Процес</p>
+          <h2>Як проходить робота</h2>
+        </div>
+        <div class="process-grid">
+          <article class="process glass reveal tilt-card"><span>01</span><h3>Обговорення</h3><p>Визначаємо мету, стиль, структуру та потрібні функції.</p></article>
+          <article class="process glass reveal tilt-card"><span>02</span><h3>Дизайн</h3><p>Створюємо сучасну візуальну основу майбутнього сайту.</p></article>
+          <article class="process glass reveal tilt-card"><span>03</span><h3>Розробка</h3><p>Перетворюємо дизайн на швидкий адаптивний код.</p></article>
+          <article class="process glass reveal tilt-card"><span>04</span><h3>Запуск</h3><p>Тестуємо, оптимізуємо та готуємо сайт до публікації.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="price" class="section">
+      <div class="container">
+        <article class="price-card glass reveal tilt-card">
+          <div>
+            <p class="eyebrow">Ціна</p>
+            <h2>Вартість сайту залежить від складності проєкту.</h2>
+            <p>Ціну ми обговорюємо індивідуально після оцінки ваших побажань.</p>
+          </div>
+          <div class="crystal" aria-hidden="true"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacts" class="section contacts">
+      <div class="container">
+        <article class="contact-card glass reveal">
+          <p class="eyebrow">Контакти</p>
+          <h2>Обговоримо твій сайт у Telegram</h2>
+          <a class="btn primary magnetic" href="https://t.me/intelshade" target="_blank" rel="noreferrer">Написати в Telegram</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="logo" href="#home"><span>&lt;/&gt;</span><b>Shade</b></a>
+      <p>© 2026 Shade. Всі права захищено.</p>
+      <p>Створено з любов'ю до коду</p>
+    </div>
+  </footer>
+
+  <button id="toTop" type="button" aria-label="Повернутися нагору">↑</button>
+
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="modal-card glass">
+      <button class="modal-close" type="button" data-close-modal aria-label="Закрити">×</button>
+      <div class="modal-preview" id="modalPreview"></div>
+      <p class="eyebrow" id="modalTag">Проєкт</p>
+      <h3 id="modalTitle">Назва проєкту</h3>
+      <p id="modalText">Опис проєкту.</p>
+      <a class="btn primary magnetic" id="modalLink" href="#" target="_blank" rel="noreferrer">Відкрити сайт</a>
+    </article>
+  </div>
+
+  <div class="toast" id="toast">Готово</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

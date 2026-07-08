@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebDev - сучасні сайти</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="header">
+      <a class="brand" href="#top" aria-label="WebDev">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Web<span>Dev</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Основна навігація">
+        <a class="active" href="#top">Головна</a>
+        <a href="#about">Про мене</a>
+        <a href="#services">Послуги</a>
+        <a href="#projects">Проекти</a>
+        <a href="#process">Як працюю</a>
+        <a href="#price">Ціна</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="outline-button" href="#contacts">Замовити сайт</a>
+        <button class="sound-button" type="button" aria-label="Звук">♪</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Frontend developer</span>
+          <h1>Створюю<br><span>сучасні сайти</span></h1>
+          <p>Я створюю швидкі, красиві та сучасні вебсайти для будь-яких задач.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#contacts">Замовити сайт</a>
+            <a class="secondary-button" href="#projects">Мої роботи</a>
+          </div>
+        </div>
+
+        <div class="code-card" aria-label="Приклад коду">
+          <div class="card-title">
+            <span>&lt;/&gt;</span>
+            <strong>Код, що створює майбутнє</strong>
+            <i></i>
+          </div>
+          <pre><code>function createWebsite() {
+  const skills = ['HTML', 'CSS', 'JavaScript'];
+  const passion = 'clean code';
+  const result = 'modern website';
+
+  return success;
+}
+// Давайте створимо щось неймовірне разом</code></pre>
+          <div class="tech-row">
+            <span class="html">5</span>
+            <span class="css">3</span>
+            <span class="js">JS</span>
+            <span class="bs">B</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Статистика">
+        <article><span>▣</span><strong>15+</strong><small>готових проектів</small></article>
+        <article><span>&lt;/&gt;</span><strong>1000+</strong><small>рядків коду</small></article>
+        <article><span>◷</span><strong>100+</strong><small>годин практики</small></article>
+        <article><span>◇</span><strong>100%</strong><small>уваги до деталей</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article id="about" class="panel about-panel">
+          <h2>Про мене</h2>
+          <p>Я займаюсь створенням сучасних сайтів, які поєднують у собі красивий дизайн та чистий, оптимізований код.</p>
+          <ul>
+            <li>Люблю чистий дизайн</li>
+            <li>Пишу якісний код</li>
+            <li>Роблю адаптивні сайти</li>
+            <li>Створюю красиві анімації</li>
+            <li>Постійно вивчаю нові технології</li>
+            <li>Працюю швидко</li>
+          </ul>
+          <a class="small-button" href="#contacts">Більше про мене</a>
+        </article>
+
+        <article class="panel skills-panel">
+          <h2>Мої навички</h2>
+          <div class="skill"><span>HTML</span><b style="--value:95%"></b><em>95%</em></div>
+          <div class="skill"><span>CSS</span><b style="--value:92%"></b><em>92%</em></div>
+          <div class="skill"><span>JavaScript</span><b style="--value:87%"></b><em>87%</em></div>
+          <div class="skill"><span>UI / UX</span><b style="--value:90%"></b><em>90%</em></div>
+          <div class="skill"><span>Швидкість сайтів</span><b style="--value:98%"></b><em>98%</em></div>
+          <div class="skill"><span>Адаптивність</span><b style="--value:100%"></b><em>100%</em></div>
+          <div class="skill"><span>Оптимізація</span><b style="--value:95%"></b><em>95%</em></div>
+        </article>
+
+        <article id="services" class="panel services-panel">
+          <h2>Послуги</h2>
+          <div class="service-grid">
+            <button>↗<span>Лендінг</span></button>
+            <button>▥<span>Корпоративний сайт</span></button>
+            <button>♙<span>Портфоліо</span></button>
+            <button>🛒<span>Інтернет-магазин</span></button>
+            <button>◌<span>Редизайн</span></button>
+            <button>◴<span>Оптимізація</span></button>
+            <button>♧<span>Підтримка</span></button>
+          </div>
+        </article>
+
+        <article id="projects" class="panel project-panel">
+          <div>
+            <h2>Мої проекти</h2>
+            <p>15 різних проектів, кожен з яких створювався з душею та увагою до деталей.</p>
+          </div>
+          <a class="primary-button compact" href="#contacts">Мої проекти</a>
+        </article>
+
+        <article id="process" class="panel process-panel">
+          <h2>Як проходить робота</h2>
+          <div class="process-row">
+            <div><span>1</span><strong>Обговорення</strong><small>Обговорюємо ваші побажання та задачі</small></div>
+            <div><span>2</span><strong>Дизайн</strong><small>Створюємо унікальний та сучасний дизайн</small></div>
+            <div><span>3</span><strong>Розробка</strong><small>Пишемо чистий код та реалізуємо функції</small></div>
+            <div><span>4</span><strong>Запуск</strong><small>Тестуємо та запускаємо готовий проект</small></div>
+          </div>
+        </article>
+
+        <article id="price" class="panel price-panel">
+          <div>
+            <h2>Ціна</h2>
+            <p>Вартість сайту залежить від складності проекту. Ціну ми обговорюємо індивідуально після оцінки ваших побажань.</p>
+          </div>
+          <span class="crystal"></span>
+        </article>
+
+        <article id="contacts" class="panel contacts-panel">
+          <div>
+            <h2>Контакти</h2>
+            <p>Я завжди на зв'язку та готовий обговорити ваш проект!</p>
+            <a class="small-button bright" href="https://t.me/" target="_blank" rel="noreferrer">Написати в Telegram</a>
+          </div>
+          <span class="planet"></span>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand" href="#top"><span class="brand-mark">&lt;/&gt;</span><span>WebDev</span></a>
+      <span>© 2026 WebDev. Всі права захищено.</span>
+      <span>Створено з ♥ та кодом</span>
+    </footer>
+
+    <a class="to-top" href="#top" aria-label="Вгору">⌃</a>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

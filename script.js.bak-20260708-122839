@@ -1,0 +1,322 @@
+const projects = [
+  ["Galaxy Landing", "Лендінг для цифрового продукту з яскравим першим екраном.", "Лендінг"],
+  ["Nova Studio", "Сайт творчої студії з портфоліо та формою заявки.", "Студія"],
+  ["Orbit Shop", "Концепт інтернет-магазину з чистою структурою каталогу.", "Магазин"],
+  ["Pulse Finance", "Корпоративний сайт для фінансової компанії.", "Бізнес"],
+  ["Cosmo Portfolio", "Особисте портфоліо для спеціаліста або фрилансера.", "Портфоліо"],
+  ["Aurora App", "Промосторінка для мобільного застосунку.", "SaaS"],
+  ["Quantum Course", "Сайт онлайн-курсу з блоками програми та відгуками.", "Освіта"],
+  ["Stellar Cafe", "Атмосферний сайт закладу з меню та контактами.", "HoReCa"],
+  ["Neon Agency", "Презентаційний сайт для маркетингової агенції.", "Агенція"],
+  ["Lunar Health", "Медичний сайт із сучасною подачею послуг.", "Сервіс"],
+  ["Comet Event", "Сторінка події з розкладом та кнопкою реєстрації.", "Івент"],
+  ["Crystal Beauty", "Сайт beauty-майстра з послугами та записом.", "Beauty"],
+  ["Rocket Build", "Сайт будівельної компанії з кейсами.", "Компанія"],
+  ["Deep Travel", "Туристичний сайт із преміальною атмосферою.", "Travel"],
+  ["Solar Support", "Сайт сервісної підтримки та консультацій.", "Підтримка"]
+];
+
+const loader = document.querySelector("#loader");
+const loaderProgress = document.querySelector("#loaderProgress");
+const loaderPercent = document.querySelector("#loaderPercent");
+const progressBar = document.querySelector("#progressBar");
+const header = document.querySelector(".header");
+const menuToggle = document.querySelector(".menu-toggle");
+const toTop = document.querySelector("#toTop");
+const cursorGlow = document.querySelector(".cursor-glow");
+const projectList = document.querySelector("#projectsList");
+const openProjects = document.querySelector("#openProjects");
+const modal = document.querySelector("#projectModal");
+const toast = document.querySelector("#toast");
+const soundToggle = document.querySelector(".sound-toggle");
+let soundEnabled = false;
+
+function createStars(canvas, amount, speed) {
+  const ctx = canvas.getContext("2d");
+  const stars = [];
+  let width = 0;
+  let height = 0;
+
+  function resize() {
+    width = canvas.width = window.innerWidth * devicePixelRatio;
+    height = canvas.height = window.innerHeight * devicePixelRatio;
+    stars.length = 0;
+    for (let i = 0; i < amount; i++) {
+      stars.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        z: Math.random() * 1.8 + 0.2,
+        r: Math.random() * 1.8 + 0.35,
+        a: Math.random() * 0.8 + 0.2
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    for (const star of stars) {
+      star.y += speed * star.z * devicePixelRatio;
+      star.x += 0.08 * star.z * devicePixelRatio;
+      if (star.y > height) star.y = 0;
+      if (star.x > width) star.x = 0;
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(255,255,255,${star.a})`;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = star.z > 1.4 ? "#42f2ff" : "#ffffff";
+      ctx.arc(star.x, star.y, star.r * devicePixelRatio, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  draw();
+  window.addEventListener("resize", resize);
+}
+
+createStars(document.querySelector("#space"), 180, 0.18);
+createStars(document.querySelector("#loaderSpace"), 120, 0.28);
+
+let percent = 0;
+const loadingTimer = setInterval(() => {
+  percent += Math.floor(Math.random() * 8) + 2;
+  if (percent >= 100) percent = 100;
+  loaderProgress.style.width = `${percent}%`;
+  loaderPercent.textContent = percent;
+  if (percent === 100) {
+    clearInterval(loadingTimer);
+    setTimeout(() => loader.classList.add("hidden"), 550);
+    showToast("Сайт готовий до запуску");
+  }
+}, 70);
+
+function typeTitle() {
+  const target = document.querySelector("#typingText");
+  const text = "Створюю сучасні сайти";
+  let index = 0;
+  target.textContent = "";
+  const timer = setInterval(() => {
+    target.textContent += text[index];
+    index++;
+    if (index >= text.length) clearInterval(timer);
+  }, 55);
+}
+
+setTimeout(typeTitle, 900);
+
+window.addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const progress = max > 0 ? (scrollY / max) * 100 : 0;
+  progressBar.style.width = `${progress}%`;
+  toTop.classList.toggle("show", scrollY > 500);
+  document.querySelectorAll(".nebula, .planet").forEach((item, index) => {
+    item.style.transform = `translateY(${scrollY * (0.03 + index * 0.01)}px)`;
+  });
+});
+
+menuToggle.addEventListener("click", () => {
+  header.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav a").forEach((link) => {
+  link.addEventListener("click", () => header.classList.remove("open"));
+});
+
+toTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.16 });
+
+document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const element = entry.target;
+    if (element.classList.contains("skill")) animateSkill(element);
+    if (element.classList.contains("stat")) animateStat(element);
+    counterObserver.unobserve(element);
+  });
+}, { threshold: 0.35 });
+
+document.querySelectorAll(".skill, .stat").forEach((item) => counterObserver.observe(item));
+
+function animateSkill(card) {
+  const value = Number(card.dataset.count);
+  const number = card.querySelector("strong");
+  const bar = card.querySelector("i");
+  animateNumber(0, value, 1100, (current) => {
+    number.textContent = `${current}%`;
+    bar.style.width = `${current}%`;
+  });
+}
+
+function animateStat(card) {
+  const number = card.querySelector("strong");
+  const target = Number(number.dataset.target);
+  const suffix = number.dataset.suffix || "";
+  animateNumber(0, target, 1400, (current) => {
+    number.textContent = `${current}${suffix}`;
+  });
+}
+
+function animateNumber(start, end, duration, callback) {
+  const startTime = performance.now();
+  function tick(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    callback(Math.round(start + (end - start) * eased));
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+projectList.innerHTML = projects.map((project, index) => `
+  <article class="project-card glass reveal tilt-card" data-project="${index}">
+    <div class="project-preview" style="filter:hue-rotate(${index * 19}deg)"></div>
+    <h3>${project[0]}</h3>
+    <p>${project[1]}</p>
+    <button class="btn secondary magnetic" type="button">Детальніше</button>
+  </article>
+`).join("");
+
+document.querySelectorAll(".project-card").forEach((card) => {
+  revealObserver.observe(card);
+  card.addEventListener("click", () => openProject(Number(card.dataset.project)));
+});
+
+openProjects.addEventListener("click", () => {
+  const isOpen = projectList.classList.toggle("open");
+  projectList.setAttribute("aria-hidden", String(!isOpen));
+  openProjects.textContent = isOpen ? "Сховати проєкти" : "Мої проєкти";
+  playTone(540, 0.05);
+});
+
+function openProject(index) {
+  const project = projects[index];
+  document.querySelector("#modalTitle").textContent = project[0];
+  document.querySelector("#modalText").textContent = project[1];
+  document.querySelector("#modalTag").textContent = project[2];
+  document.querySelector("#modalPreview").style.filter = `hue-rotate(${index * 19}deg)`;
+  document.querySelector("#modalLink").href = "#";
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  playTone(720, 0.06);
+}
+
+document.querySelectorAll("[data-close-modal]").forEach((item) => {
+  item.addEventListener("click", closeModal);
+});
+
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeModal();
+});
+
+function closeModal() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+document.addEventListener("pointermove", (event) => {
+  cursorGlow.style.left = `${event.clientX}px`;
+  cursorGlow.style.top = `${event.clientY}px`;
+
+  if (Math.random() > 0.74 && innerWidth > 680) {
+    const dot = document.createElement("span");
+    dot.className = "trail-dot";
+    dot.style.left = `${event.clientX}px`;
+    dot.style.top = `${event.clientY}px`;
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 750);
+  }
+});
+
+document.querySelectorAll(".tilt-card").forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    const rect = card.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const rotateX = ((y / rect.height) - 0.5) * -8;
+    const rotateY = ((x / rect.width) - 0.5) * 8;
+    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+  });
+  card.addEventListener("pointerleave", () => {
+    card.style.transform = "";
+  });
+});
+
+document.querySelectorAll(".magnetic").forEach((item) => {
+  item.addEventListener("pointermove", (event) => {
+    const rect = item.getBoundingClientRect();
+    const x = (event.clientX - rect.left - rect.width / 2) * 0.18;
+    const y = (event.clientY - rect.top - rect.height / 2) * 0.18;
+    item.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  item.addEventListener("pointerleave", () => {
+    item.style.transform = "";
+  });
+});
+
+document.querySelectorAll(".btn, .small-cta, .sound-toggle").forEach((item) => {
+  item.addEventListener("click", (event) => {
+    const ripple = document.createElement("span");
+    const rect = item.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    ripple.className = "ripple";
+    ripple.style.width = `${size}px`;
+    ripple.style.height = `${size}px`;
+    ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+    ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+    item.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 650);
+    playTone(420, 0.035);
+  });
+  item.addEventListener("mouseenter", () => playTone(280, 0.025));
+});
+
+soundToggle.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  soundToggle.textContent = soundEnabled ? "♫" : "♪";
+  showToast(soundEnabled ? "Звук увімкнено" : "Звук вимкнено");
+});
+
+function playTone(freq, duration) {
+  if (!soundEnabled) return;
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  const ctx = new AudioContext();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.frequency.value = freq;
+  osc.type = "sine";
+  gain.gain.value = 0.025;
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+  osc.stop(ctx.currentTime + duration);
+}
+
+function showToast(text) {
+  toast.textContent = text;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+const sections = [...document.querySelectorAll("main section[id]")];
+const navLinks = [...document.querySelectorAll(".nav a")];
+window.addEventListener("scroll", () => {
+  const current = sections.findLast((section) => scrollY >= section.offsetTop - 160);
+  if (!current) return;
+  navLinks.forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === `#${current.id}`);
+  });
+});

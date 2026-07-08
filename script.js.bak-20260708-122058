@@ -1,0 +1,24 @@
+const root = document.documentElement;
+const topButton = document.querySelector(".to-top");
+const soundButton = document.querySelector(".sound-button");
+
+window.addEventListener("scroll", () => {
+  const scrolled = window.scrollY > 420;
+  topButton.style.opacity = scrolled ? "1" : "0";
+  topButton.style.pointerEvents = scrolled ? "auto" : "none";
+  root.style.setProperty("--scroll", String(window.scrollY));
+});
+
+soundButton?.addEventListener("click", () => {
+  soundButton.classList.toggle("is-active");
+  soundButton.textContent = soundButton.classList.contains("is-active") ? "♫" : "♪";
+});
+
+document.querySelectorAll(".skill b").forEach((bar) => {
+  const value = bar.style.getPropertyValue("--value");
+  bar.style.setProperty("--value", "0%");
+  requestAnimationFrame(() => {
+    bar.style.transition = "width .8s ease";
+    bar.style.setProperty("--value", value);
+  });
+});
