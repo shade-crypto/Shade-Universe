@@ -1,93 +1,24 @@
 const projects = [
   {
-    title: "Galaxy Landing",
-    type: "Лендінг",
-    text: "Демо-приклад лендінгу для цифрового продукту з яскравим першим екраном, перевагами та кнопкою заявки.",
-    accent: "#42f2ff"
-  },
-  {
-    title: "Nova Studio",
-    type: "Студія",
-    text: "Демо-приклад сайту творчої студії з портфоліо, послугами та блоком контакту.",
-    accent: "#ff58d2"
-  },
-  {
-    title: "Orbit Shop",
-    type: "Магазин",
-    text: "Демо-приклад інтернет-магазину з вітриною товарів, промо-блоком і кнопками покупки.",
-    accent: "#ffd56a"
-  },
-  {
-    title: "Pulse Finance",
-    type: "Бізнес",
-    text: "Демо-приклад корпоративного сайту для фінансової компанії з цифрами, довірою та CTA.",
-    accent: "#69ffbf"
-  },
-  {
-    title: "Cosmo Portfolio",
+    title: "Shade Portfolio",
     type: "Портфоліо",
-    text: "Демо-приклад персонального портфоліо для спеціаліста, фрилансера або креатора.",
-    accent: "#9b5cff"
+    text: "Готовий демо-приклад персонального портфоліо для фрилансера або веброзробника: герой-блок, навички, кейси, процес і контакт.",
+    accent: "#42f2ff",
+    url: "project.html?id=portfolio"
   },
   {
-    title: "Aurora App",
-    type: "SaaS",
-    text: "Демо-приклад промосторінки для застосунку з функціями, тарифами та презентацією інтерфейсу.",
-    accent: "#5da8ff"
+    title: "Nova Business",
+    type: "Бізнес сайт",
+    text: "Готовий демо-приклад корпоративного сайту для компанії: послуги, переваги, цифри довіри, етапи роботи та заявка.",
+    accent: "#ff58d2",
+    url: "project.html?id=business"
   },
   {
-    title: "Quantum Course",
-    type: "Освіта",
-    text: "Демо-приклад сайту онлайн-курсу з програмою, результатами навчання та записом.",
-    accent: "#ff8a4c"
-  },
-  {
-    title: "Stellar Cafe",
-    type: "HoReCa",
-    text: "Демо-приклад атмосферного сайту кафе з меню, акцією дня та контактами.",
-    accent: "#e8b86d"
-  },
-  {
-    title: "Neon Agency",
-    type: "Агенція",
-    text: "Демо-приклад сайту маркетингової агенції з кейсами, процесом та сильним першим екраном.",
-    accent: "#ff4fd8"
-  },
-  {
-    title: "Lunar Health",
-    type: "Сервіс",
-    text: "Демо-приклад сайту сервісної або медичної тематики з послугами та онлайн-записом.",
-    accent: "#55f0c8"
-  },
-  {
-    title: "Comet Event",
-    type: "Івент",
-    text: "Демо-приклад сторінки події з розкладом, спікерами та реєстрацією.",
-    accent: "#fd5e6f"
-  },
-  {
-    title: "Crystal Beauty",
-    type: "Beauty",
-    text: "Демо-приклад сайту beauty-майстра з послугами, цінами та кнопкою запису.",
-    accent: "#f778ff"
-  },
-  {
-    title: "Rocket Build",
-    type: "Компанія",
-    text: "Демо-приклад сайту будівельної компанії з кейсами, етапами роботи та заявкою.",
-    accent: "#ffc857"
-  },
-  {
-    title: "Deep Travel",
-    type: "Travel",
-    text: "Демо-приклад туристичного сайту з напрямками, пропозиціями та преміальним настроєм.",
-    accent: "#35d7ff"
-  },
-  {
-    title: "Solar Support",
-    type: "Підтримка",
-    text: "Демо-приклад сайту сервісної підтримки з FAQ, перевагами та швидким контактом.",
-    accent: "#b6ff5d"
+    title: "Orbit Store",
+    type: "Інтернет-магазин",
+    text: "Готовий демо-приклад магазину: промо-блок, каталог товарів, картки, переваги доставки та кнопки покупки.",
+    accent: "#ffd56a",
+    url: "project.html?id=shop"
   }
 ];
 
@@ -187,6 +118,7 @@ window.addEventListener("scroll", () => {
   const max = document.documentElement.scrollHeight - innerHeight;
   const progress = max > 0 ? (scrollY / max) * 100 : 0;
   progressBar.style.width = `${progress}%`;
+  document.documentElement.style.setProperty("--scroll-depth", Math.min(scrollY * 0.08, 80).toFixed(2));
   toTop.classList.toggle("show", scrollY > 500);
   document.querySelectorAll(".nebula, .planet").forEach((item, index) => {
     item.style.transform = `translateY(${scrollY * (0.03 + index * 0.01)}px)`;
@@ -258,13 +190,13 @@ function animateNumber(start, end, duration, callback) {
 
 projectList.innerHTML = projects.map((project, index) => `
   <article class="project-card glass reveal tilt-card" data-project="${index}">
-    <div class="project-preview" style="filter:hue-rotate(${index * 19}deg)"></div>
-    <span class="demo-badge">Демо-приклад</span>
+    <div class="project-preview project-preview-${index + 1}" style="--project-accent:${project.accent}"></div>
+    <span class="demo-badge">Готовий приклад</span>
     <h3>${project.title}</h3>
     <p>${project.text}</p>
     <div class="project-actions">
       <button class="btn secondary magnetic" type="button">Детальніше</button>
-      <a class="btn primary magnetic" href="project.html?id=${index + 1}" target="_blank" rel="noreferrer">Відкрити сайт</a>
+      <a class="btn primary magnetic" href="${project.url}" target="_blank" rel="noreferrer">Відкрити сайт</a>
     </div>
   </article>
 `).join("");
@@ -287,10 +219,10 @@ openProjects.addEventListener("click", () => {
 function openProject(index) {
   const project = projects[index];
   document.querySelector("#modalTitle").textContent = project.title;
-  document.querySelector("#modalText").textContent = `${project.text} Це демонстраційний приклад, який можна замінити реальним кейсом.`;
-  document.querySelector("#modalTag").textContent = `${project.type} · демо`;
-  document.querySelector("#modalPreview").style.filter = `hue-rotate(${index * 19}deg)`;
-  document.querySelector("#modalLink").href = `project.html?id=${index + 1}`;
+  document.querySelector("#modalText").textContent = `${project.text} Це якісний демонстраційний приклад, який можна адаптувати під реальний кейс.`;
+  document.querySelector("#modalTag").textContent = `${project.type} · готовий приклад`;
+  document.querySelector("#modalPreview").style.filter = `hue-rotate(${index * 38}deg)`;
+  document.querySelector("#modalLink").href = project.url;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   playTone(720, 0.06);

@@ -97,6 +97,27 @@ canvas#space {
   z-index: -3;
 }
 
+.cosmic-depth {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,
+      rgba(3, 4, 11, 0) 0%,
+      rgba(7, 9, 31, 0.18) 18%,
+      rgba(15, 7, 38, 0.34) 34%,
+      rgba(3, 19, 38, 0.28) 54%,
+      rgba(13, 5, 34, 0.42) 76%,
+      rgba(3, 4, 11, 0.62) 100%),
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.08), transparent 22%),
+    radial-gradient(circle at 18% 48%, rgba(66, 242, 255, 0.12), transparent 28%),
+    radial-gradient(circle at 84% 68%, rgba(255, 88, 210, 0.12), transparent 30%);
+  opacity: 0.95;
+  transform: translateY(calc(var(--scroll-depth, 0) * -1px));
+  transition: opacity 0.35s ease;
+}
+
 .container {
   width: min(1220px, calc(100% - 40px));
   margin: 0 auto;
@@ -317,6 +338,20 @@ canvas#space {
 .section {
   position: relative;
   padding: 110px 0;
+}
+
+.section::before {
+  position: absolute;
+  left: 50%;
+  top: -140px;
+  width: min(980px, 86vw);
+  height: 260px;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse, rgba(66, 242, 255, 0.08), transparent 65%);
+  filter: blur(22px);
+  transform: translateX(-50%);
 }
 
 .hero {
@@ -922,7 +957,7 @@ pre {
 }
 
 .projects-list.open {
-  max-height: 2400px;
+  max-height: 3400px;
   margin-top: 22px;
   opacity: 1;
 }
@@ -930,6 +965,19 @@ pre {
 .project-card {
   padding: 16px;
   cursor: pointer;
+}
+
+.project-card {
+  position: relative;
+}
+
+.project-card::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(circle at 24% 14%, rgba(255, 255, 255, 0.12), transparent 28%);
 }
 
 .demo-badge {
@@ -967,6 +1015,35 @@ pre {
     radial-gradient(circle at 72% 18%, rgba(66, 242, 255, 0.7), transparent 18%),
     linear-gradient(135deg, rgba(87, 168, 255, 0.82), rgba(155, 92, 255, 0.74), rgba(255, 88, 210, 0.62));
   box-shadow: inset 0 0 44px rgba(5, 7, 22, 0.4), 0 0 32px rgba(66, 242, 255, 0.14);
+}
+
+.project-preview {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-preview::before {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 10px;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0 28%, transparent 28% 100%) 0 18px / 100% 8px no-repeat,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 48%, transparent 48% 100%) 0 44px / 100% 7px no-repeat,
+    radial-gradient(circle at 78% 28%, rgba(255, 255, 255, 0.72) 0 18px, transparent 19px);
+  opacity: 0.86;
+}
+
+.project-preview::after {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  height: 42px;
+  border-radius: 9px;
+  content: "";
+  background: linear-gradient(90deg, rgba(3, 4, 11, 0.55), rgba(255, 255, 255, 0.16));
 }
 
 .project-card h3 {
@@ -1260,6 +1337,24 @@ pre {
   opacity: 0.86;
 }
 
+.demo-screen ul {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-screen li {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+}
+
 .demo-sections {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1282,6 +1377,147 @@ pre {
 
 .demo-sections p {
   color: var(--muted);
+}
+
+.demo-content-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.demo-content-grid article {
+  min-height: 245px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.demo-content-grid article::after {
+  position: absolute;
+  right: -42px;
+  bottom: -42px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  content: "";
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 65%);
+}
+
+.demo-content-grid span {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  border: 1px solid rgba(255, 213, 106, 0.35);
+  border-radius: 999px;
+  padding: 0 12px;
+  color: var(--gold);
+  background: rgba(255, 213, 106, 0.08);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.demo-content-grid h2 {
+  margin: 22px 0 12px;
+  font-size: 26px;
+  line-height: 1.05;
+}
+
+.demo-content-grid p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.demo-case-section {
+  padding-top: 20px;
+}
+
+.demo-showcase-section {
+  padding-top: 20px;
+}
+
+.demo-showcase {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 30px;
+  align-items: center;
+  padding: clamp(24px, 5vw, 48px);
+}
+
+.demo-showcase h2 {
+  margin-bottom: 16px;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1;
+}
+
+.demo-showcase p {
+  color: var(--muted);
+}
+
+.showcase-board {
+  display: grid;
+  gap: 12px;
+  min-height: 310px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
+  padding: 18px;
+  background:
+    radial-gradient(circle at 80% 12%, rgba(255, 255, 255, 0.18), transparent 18%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 0 60px rgba(3, 4, 11, 0.42);
+}
+
+.showcase-board span {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 13px;
+  padding: 14px 16px;
+  color: white;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+  font-weight: 900;
+}
+
+.demo-case {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+  padding: clamp(24px, 5vw, 48px);
+}
+
+.demo-case h2 {
+  margin-bottom: 16px;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1;
+}
+
+.demo-case p {
+  color: var(--muted);
+}
+
+.demo-metrics {
+  display: grid;
+  gap: 14px;
+}
+
+.demo-metrics article {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.demo-metrics strong {
+  color: var(--gold);
+  font-size: 24px;
+}
+
+.demo-metrics span {
+  color: white;
+  font-weight: 800;
 }
 
 .reveal {
@@ -1448,7 +1684,9 @@ pre {
   .process-grid,
   .stats-grid,
   .projects-list,
-  .demo-sections {
+  .demo-sections,
+  .demo-content-grid,
+  .demo-showcase {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1580,6 +1818,8 @@ pre {
   .stats-grid,
   .projects-list,
   .demo-sections,
+  .demo-content-grid,
+  .demo-showcase,
   .project-hero {
     grid-template-columns: 1fr;
   }

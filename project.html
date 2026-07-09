@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Демо-приклад проєкту з портфоліо Shade.">
+  <meta name="description" content="Якісний демо-проєкт з портфоліо Shade.">
   <meta name="theme-color" content="#070817">
   <title>Демо-проєкт | Shade</title>
   <link rel="icon" href="favicon.ico">
@@ -14,6 +14,7 @@
 </head>
 <body class="project-demo-page">
   <canvas id="space"></canvas>
+  <div class="cosmic-depth" aria-hidden="true"></div>
   <div id="progressBar"></div>
   <div class="cursor-glow"></div>
 
@@ -24,7 +25,7 @@
         <b>Shade</b>
       </a>
       <nav class="nav">
-        <a href="index.html#projects">Назад до портфоліо</a>
+        <a href="index.html#projects">Назад до проєктів</a>
         <a href="https://t.me/intelshade" target="_blank" rel="noreferrer">Telegram</a>
       </nav>
     </div>
@@ -42,9 +43,9 @@
 
       <div class="container demo-grid">
         <div class="reveal visible">
-          <p class="eyebrow" id="demoType">Демо-приклад</p>
-          <h1 id="demoTitle">Galaxy Landing</h1>
-          <p id="demoText">Це демонстраційний приклад проєкту. Його можна замінити реальним кейсом, посиланням і контентом.</p>
+          <p class="eyebrow" id="demoType">Готовий приклад</p>
+          <h1 id="demoTitle">Mike Tyson</h1>
+          <p id="demoText">Демо-сторінка про легендарного боксера: біографія, досягнення, статистика та яскравий візуальний стиль.</p>
           <div class="hero-buttons">
             <a class="btn primary magnetic" href="https://t.me/intelshade" target="_blank" rel="noreferrer">Замовити схожий сайт</a>
             <a class="btn secondary magnetic" href="index.html#projects">Інші приклади</a>
@@ -52,35 +53,57 @@
         </div>
 
         <article class="demo-preview glass tilt-card">
-          <span class="demo-badge">Працюючий приклад</span>
+          <span class="demo-badge">Якісний демо-сайт</span>
           <div class="demo-browser">
             <i></i><i></i><i></i>
           </div>
           <div class="demo-screen" id="demoScreen">
             <div></div>
-            <strong id="demoMiniTitle">Galaxy Landing</strong>
-            <p>Hero section · cards · CTA · responsive</p>
+            <strong id="demoMiniTitle">Mike Tyson</strong>
+            <p id="demoMiniText">Legend profile · stats · story · gallery</p>
+            <ul id="demoPreviewList"></ul>
           </div>
         </article>
       </div>
     </section>
 
     <section class="section">
-      <div class="container demo-sections">
-        <article class="glass reveal visible">
-          <span>01</span>
-          <h2>Перший екран</h2>
-          <p>Великий заголовок, коротка пропозиція, красива кнопка дії та космічний акцент.</p>
-        </article>
-        <article class="glass reveal visible">
-          <span>02</span>
-          <h2>Блок переваг</h2>
-          <p>Три зрозумілі переваги, які пояснюють, чому користувачу варто залишити заявку.</p>
-        </article>
-        <article class="glass reveal visible">
-          <span>03</span>
-          <h2>Контакт</h2>
-          <p>Кнопка Telegram веде на @intelshade, тому демо можна використовувати як основу.</p>
+      <div class="container demo-content-grid" id="featureGrid"></div>
+    </section>
+
+    <section class="section demo-showcase-section">
+      <div class="container">
+        <div class="demo-showcase glass">
+          <div>
+            <p class="eyebrow" id="showcaseLabel">Візуальний блок</p>
+            <h2 id="showcaseTitle">Готова сторінка, а не пустий приклад</h2>
+            <p id="showcaseText">Тут уже є зміст, секції, картки та стиль під конкретну тему.</p>
+          </div>
+          <div class="showcase-board" id="showcaseBoard"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-case-section">
+      <div class="container">
+        <div class="demo-case glass reveal visible">
+          <div>
+            <p class="eyebrow" id="caseLabel">Деталі</p>
+            <h2 id="demoCaseTitle">Повноцінна демо-сторінка</h2>
+            <p id="demoCaseText">Це вже схоже на реальний сайт: можна заменить тексты, цвета, фото и сразу использовать как основу.</p>
+          </div>
+          <div class="demo-metrics" id="demoMetrics"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts">
+      <div class="container">
+        <article class="contact-card glass reveal visible">
+          <p class="eyebrow">Запуск</p>
+          <h2>Хочеш такий сайт під себе?</h2>
+          <p>Напиши в Telegram, і цей приклад можна перетворити на реальний сайт із твоїми текстами, фото та посиланнями.</p>
+          <a class="btn primary magnetic" href="https://t.me/intelshade" target="_blank" rel="noreferrer">Написати @intelshade</a>
         </article>
       </div>
     </section>
@@ -89,39 +112,101 @@
   <button id="toTop" type="button" aria-label="Повернутися нагору">↑</button>
 
   <script>
-    const demoProjects = [
-      ["Galaxy Landing", "Лендінг", "Демо-приклад лендінгу для цифрового продукту з яскравим першим екраном, перевагами та кнопкою заявки.", "#42f2ff"],
-      ["Nova Studio", "Студія", "Демо-приклад сайту творчої студії з портфоліо, послугами та блоком контакту.", "#ff58d2"],
-      ["Orbit Shop", "Магазин", "Демо-приклад інтернет-магазину з вітриною товарів, промо-блоком і кнопками покупки.", "#ffd56a"],
-      ["Pulse Finance", "Бізнес", "Демо-приклад корпоративного сайту для фінансової компанії з цифрами, довірою та CTA.", "#69ffbf"],
-      ["Cosmo Portfolio", "Портфоліо", "Демо-приклад персонального портфоліо для спеціаліста, фрилансера або креатора.", "#9b5cff"],
-      ["Aurora App", "SaaS", "Демо-приклад промосторінки для застосунку з функціями, тарифами та презентацією інтерфейсу.", "#5da8ff"],
-      ["Quantum Course", "Освіта", "Демо-приклад сайту онлайн-курсу з програмою, результатами навчання та записом.", "#ff8a4c"],
-      ["Stellar Cafe", "HoReCa", "Демо-приклад атмосферного сайту кафе з меню, акцією дня та контактами.", "#e8b86d"],
-      ["Neon Agency", "Агенція", "Демо-приклад сайту маркетингової агенції з кейсами, процесом та сильним першим екраном.", "#ff4fd8"],
-      ["Lunar Health", "Сервіс", "Демо-приклад сайту сервісної або медичної тематики з послугами та онлайн-записом.", "#55f0c8"],
-      ["Comet Event", "Івент", "Демо-приклад сторінки події з розкладом, спікерами та реєстрацією.", "#fd5e6f"],
-      ["Crystal Beauty", "Beauty", "Демо-приклад сайту beauty-майстра з послугами, цінами та кнопкою запису.", "#f778ff"],
-      ["Rocket Build", "Компанія", "Демо-приклад сайту будівельної компанії з кейсами, етапами роботи та заявкою.", "#ffc857"],
-      ["Deep Travel", "Travel", "Демо-приклад туристичного сайту з напрямками, пропозиціями та преміальним настроєм.", "#35d7ff"],
-      ["Solar Support", "Підтримка", "Демо-приклад сайту сервісної підтримки з FAQ, перевагами та швидким контактом.", "#b6ff5d"]
-    ];
+    const demos = {
+      portfolio: {
+        title: "Mike Tyson",
+        type: "Легендарний спортсмен",
+        accent: "#42f2ff",
+        hero: "Демо-сайт про Майка Тайсона: драматичний перший екран, коротка історія, статистика боїв, головні досягнення та сильний спортивний вайб.",
+        mini: "Boxing legend · biography · stats · timeline",
+        preview: ["50 перемог", "44 нокаути", "Абсолютний чемпіон"],
+        features: [
+          ["Біографія", "Від Брукліна до світової слави", "Короткий блок про шлях спортсмена: характер, стиль, кар'єра та вплив на бокс."],
+          ["Статистика", "50 перемог / 44 нокаути", "Великие цифры, которые сразу делают страницу убедительной и визуально сильной."],
+          ["Таймлайн", "Ключові моменти кар'єри", "Секция с важными этапами: дебют, чемпионский пояс, главные победы и наследие."],
+          ["Галерея", "Атмосферні картки", "Блок для фото, постеров или красивых визуальных карточек в спортивном стиле."]
+        ],
+        board: ["1985 · Професійний дебют", "1986 · Наймолодший чемпіон світу", "1987 · Абсолютний чемпіон", "50 перемог у кар'єрі", "44 перемоги нокаутом"],
+        caseTitle: "Приклад персональної фан-сторінки",
+        caseText: "Це не офіційний сайт Майка Тайсона, а демонстраційний приклад того, як може виглядати сторінка про відому людину, спортсмена, артиста або блогера.",
+        metrics: [["50", "перемог"], ["44", "нокаути"], ["20 років", "наймолодший чемпіон"]],
+        cta: "Створити сторінку про мене"
+      },
+      business: {
+        title: "Iron Space Gym",
+        type: "Бізнес сайт",
+        accent: "#ff58d2",
+        hero: "Готовий демо-сайт для преміального фітнес-клубу: абонементи, тренери, переваги, атмосфера та заявка на пробне тренування.",
+        mini: "Fitness club · trainers · pricing · trial",
+        preview: ["Пробне тренування", "Тренери", "Абонементи"],
+        features: [
+          ["Абонементи", "Start / Pro / Elite", "Три красиві тарифні картки з цінами, преимуществами и понятной кнопкой."],
+          ["Тренери", "Команда експертів", "Блок для тренеров, специализаций и доверия к клубу."],
+          ["Переваги", "Зал, обладнання, результат", "Карточки преимуществ: новые тренажёры, индивидуальный план, поддержка."],
+          ["Заявка", "Пробне тренування", "Кнопка ведет в Telegram, чтобы человек мог быстро записаться."]
+        ],
+        board: ["Hero із пропозицією", "3 абонементи", "Блок тренерів", "Переваги клубу", "Telegram-заявка"],
+        caseTitle: "Приклад бізнес-сайту, який реально продає",
+        caseText: "Такий сайт можно адаптировать под фитнес-клуб, барбершоп, студию, сервисную компанию или локальный бизнес. Внутри уже есть логика продажи.",
+        metrics: [["3", "тарифні плани"], ["6", "переваг клубу"], ["1 клік", "до запису"]],
+        cta: "Записатися на тренування"
+      },
+      shop: {
+        title: "Nebula Sneakers",
+        type: "Інтернет-магазин",
+        accent: "#ffd56a",
+        hero: "Готовий демо-магазин космічних кросівок: промо-екран, каталог товарів, ціни, переваги доставки та кнопки покупки.",
+        mini: "Sneaker shop · catalog · cards · order",
+        preview: ["Каталог", "Ціни", "Кнопки покупки"],
+        features: [
+          ["Nova Runner", "$129", "Легкі кросівки для міста з неоновими акцентами і кнопкою покупки."],
+          ["Orbit Max", "$169", "Преміальна модель із масивною підошвою і космічним дизайном."],
+          ["Lunar Street", "$149", "Універсальна пара для повсякденного стилю, промо-блоків і каталогу."],
+          ["Доставка", "24-48 годин", "Отдельный блок доверия: доставка, возврат, поддержка и гарантия."]
+        ],
+        board: ["Промо нової колекції", "Каталог із товарами", "Картки з цінами", "Переваги доставки", "Telegram-замовлення"],
+        caseTitle: "Приклад магазину, який не виглядає пустим",
+        caseText: "Це уже похожий на реальный магазин пример. Его можно превратить в каталог одежды, обуви, техники, цифровых товаров или локального бренда.",
+        metrics: [["3", "товарні картки"], ["24-48 год", "доставка"], ["#1", "акцент на покупку"]],
+        cta: "Замовити товар"
+      }
+    };
 
-    const id = Math.max(1, Math.min(15, Number(new URLSearchParams(location.search).get("id")) || 1));
-    const project = demoProjects[id - 1];
-    document.title = `${project[0]} | Shade`;
-    document.querySelector("#demoType").textContent = `${project[1]} · демо-приклад`;
-    document.querySelector("#demoTitle").textContent = project[0];
-    document.querySelector("#demoMiniTitle").textContent = project[0];
-    document.querySelector("#demoText").textContent = `${project[2]} Це не реальний комерційний кейс, а приклад для портфоліо.`;
-    document.documentElement.style.setProperty("--cyan", project[3]);
-    document.querySelector("#demoScreen").style.background = `linear-gradient(135deg, ${project[3]}, #9b5cff, #03040b)`;
+    const id = new URLSearchParams(location.search).get("id") || "portfolio";
+    const demo = demos[id] || demos.portfolio;
+
+    document.title = `${demo.title} | Shade`;
+    document.documentElement.style.setProperty("--cyan", demo.accent);
+    document.querySelector("#demoType").textContent = `${demo.type} · готовий приклад`;
+    document.querySelector("#demoTitle").textContent = demo.title;
+    document.querySelector("#demoText").textContent = demo.hero;
+    document.querySelector("#demoMiniTitle").textContent = demo.title;
+    document.querySelector("#demoMiniText").textContent = demo.mini;
+    document.querySelector("#demoPreviewList").innerHTML = demo.preview.map(item => `<li>${item}</li>`).join("");
+    document.querySelector("#featureGrid").innerHTML = demo.features.map(item => `
+      <article class="glass reveal visible">
+        <span>${item[0]}</span>
+        <h2>${item[1]}</h2>
+        <p>${item[2]}</p>
+      </article>
+    `).join("");
+    document.querySelector("#showcaseBoard").innerHTML = demo.board.map((item, index) => `<span>${index + 1}. ${item}</span>`).join("");
+    document.querySelector("#demoCaseTitle").textContent = demo.caseTitle;
+    document.querySelector("#demoCaseText").textContent = demo.caseText;
+    document.querySelector("#demoMetrics").innerHTML = demo.metrics.map(item => `
+      <article><strong>${item[0]}</strong><span>${item[1]}</span></article>
+    `).join("");
+    document.querySelectorAll(".btn.primary").forEach((button) => {
+      if (button.textContent.includes("Замовити") || button.textContent.includes("сайт")) button.textContent = demo.cta;
+    });
+    document.querySelector("#demoScreen").style.background = `linear-gradient(135deg, ${demo.accent}, #9b5cff, #03040b)`;
 
     const progressBar = document.querySelector("#progressBar");
     const toTop = document.querySelector("#toTop");
     window.addEventListener("scroll", () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       progressBar.style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
+      document.documentElement.style.setProperty("--scroll-depth", Math.min(scrollY * 0.08, 80).toFixed(2));
       toTop.classList.toggle("show", scrollY > 300);
     });
     toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
